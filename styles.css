@@ -31,6 +31,17 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 img { display: block; max-width: 100%; }
+
+/* a very light paper grain over the whole page, so every section feels like the same sheet */
+body::after {
+  content: "";
+  position: fixed; inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: .16;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45  0 0 0 0 .38  0 0 0 0 .32  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
 a { color: inherit; }
 
 /* ---------- shared pieces ---------- */
@@ -104,7 +115,7 @@ a { color: inherit; }
 .hero {
   position: relative;
   min-height: min(100vh, 1000px);
-  padding: 28px 24px 90px;
+  padding: 84px 24px 90px;
   background:
     radial-gradient(ellipse at 50% 60%, rgba(109,14,60,.25), transparent 60%),
     linear-gradient(180deg, var(--night) 0%, var(--night-2) 55%, var(--night) 100%);
@@ -116,26 +127,38 @@ a { color: inherit; }
 }
 .hero-wash {
   position: absolute; inset: -40px;
-  background: url("assets/img/lotus-fairy.jpg") center/cover;
+  background: url("assets/img/lotus-fairy-gold.jpg") center/cover;
   filter: blur(28px) saturate(1.2);
   opacity: .22;
   pointer-events: none;
 }
+/* one slim row of links pinned to the top of the screen */
 .nav {
-  position: relative;
-  z-index: 3;
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 50;
   display: flex;
-  flex-wrap: wrap;
   justify-content: center;
-  gap: 10px 14px;
+  gap: 10px;
+  padding: 12px 16px;
+  overflow-x: auto;
+  white-space: nowrap;
+  background: rgba(23,36,31,.82);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(182,149,90,.35);
+  color: var(--pearl);
+  scrollbar-width: none;
 }
+.nav::-webkit-scrollbar { display: none; }
 .nav a {
   font-family: var(--display);
-  font-size: 13px;
+  font-size: 12px;
   letter-spacing: .16em;
   text-transform: lowercase;
   text-decoration: none;
-  padding: .45em 1.1em;
+  flex: 0 0 auto;
+  padding: .4em 1em;
   border: 1px solid rgba(248,244,238,.45);
   border-radius: 999px;
   transition: background .2s, color .2s;
@@ -147,11 +170,11 @@ a { color: inherit; }
 .logo {
   position: relative;
   z-index: 3;
-  margin: 4vh 0 0;
+  margin: 2vh 0 0;
   font-family: var(--script);
   font-weight: 400;
   font-size: clamp(110px, 17vw, 250px);
-  width: 3.05em;
+  width: 3.4em;
   height: 1.3em;
   color: var(--pearl);
   text-shadow: 0 0 40px rgba(23,36,31,.55);
@@ -162,10 +185,10 @@ a { color: inherit; }
   white-space: nowrap;
   transform-origin: center;
 }
-.logo .l-b   { left: 26.2%; top: -6%; font-size: 1em;    transform: translateX(-50%); }
-.logo .l-z   { left: 61%;   top: -5%; font-size: .873em; transform: translateX(-50%); }
-.logo .l-y   { left: 46.9%; top: 0;   font-size: .765em; transform: translateX(-50%) rotate(-14.8deg); }
-.logo .l-ali { left: 80%;   top: 0;   font-size: .873em; transform: translateX(-50%) rotate(-8.6deg); }
+.logo .l-b   { left: 20%;   top: -6%; font-size: 1em;    transform: translateX(-50%); }
+.logo .l-y   { left: 42.5%; top: 0;   font-size: .765em; transform: translateX(-50%) rotate(-14.8deg); }
+.logo .l-z   { left: 60%;   top: -5%; font-size: .873em; transform: translateX(-50%); }
+.logo .l-ali { left: 81%;   top: 0;   font-size: .873em; transform: translateX(-50%) rotate(-8.6deg); }
 
 /* the painting held in a lace window */
 .lace-window {
@@ -175,17 +198,28 @@ a { color: inherit; }
   width: min(330px, 62vw);
   aspect-ratio: 3 / 4;
   border-radius: 50%;
-  padding: 12px;
-  background: var(--pearl);
-  outline: 3px dotted var(--pearl);
-  outline-offset: 7px;
-  box-shadow: 0 0 0 16px rgba(248,244,238,.14), 0 30px 60px rgba(0,0,0,.45);
+  padding: 16px;
+  /* burgundy lace: a wine band pricked with a ring of tiny holes */
+  background:
+    radial-gradient(circle, rgba(23,36,31,.9) 1.6px, transparent 2.2px) 0 0 / 9px 9px,
+    var(--plum);
+  outline: 4px dotted var(--plum);
+  outline-offset: 6px;
+  box-shadow: 0 0 0 18px rgba(109,14,60,.28), 0 30px 60px rgba(0,0,0,.5);
+}
+.lace-window::before {
+  content: "";
+  position: absolute; inset: 11px;
+  border-radius: 50%;
+  border: 2px solid var(--wine);
+  z-index: 1;
+  pointer-events: none;
 }
 .lace-window::after {
   content: "";
   position: absolute; inset: -22px;
   border-radius: 50%;
-  border: 2px dotted rgba(248,244,238,.55);
+  border: 3px dotted var(--berry);
 }
 .lace-window img {
   width: 100%; height: 100%;
@@ -291,6 +325,17 @@ a { color: inherit; }
   padding: 90px max(6vw, 24px);
   display: flex; flex-direction: column; justify-content: center;
 }
+.collection-words { position: relative; overflow: hidden; }
+.collection-words > * { position: relative; z-index: 1; }
+.collection-words .float-fairy {
+  position: absolute;
+  z-index: 0;
+  right: 4%; bottom: 24px;
+  width: min(260px, 40%);
+  transform: rotate(-8deg);
+  filter: drop-shadow(0 14px 18px rgba(58,30,44,.18));
+  pointer-events: none;
+}
 .collection-words .small-caps { color: var(--berry); margin-bottom: 1.6em; }
 .collection-words .btn, .journal-words .btn { align-self: flex-start; }
 
@@ -328,7 +373,7 @@ a { color: inherit; }
   color: var(--pearl);
   background:
     linear-gradient(rgba(23,36,31,.55), rgba(74,15,40,.55)),
-    url("assets/img/italian-beach.jpg") center/cover;
+    url("assets/img/by-the-sea.jpg") center/cover;
 }
 .shop-title {
   font-family: var(--display);
@@ -372,5 +417,9 @@ a { color: inherit; }
   .plate img { height: 260px; }
   .shop { background-attachment: scroll; }
   .collection-art { padding: 70px 24px; }
+  .collection-words { padding-bottom: 200px; }
+  .collection-words .float-fairy { width: 220px; right: -10px; bottom: -30px; }
+  .logo { font-size: clamp(90px, 24vw, 200px); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+section, footer { scroll-margin-top: 56px; }

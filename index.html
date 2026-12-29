@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>By Zali · paintings, prints & a journal of small wonders</title>
-  <meta name="claude:search" content="A one-page artist website for By Zali with paintings, an archive gallery, a new collection teaser, a journal link and a print shop. Dark night-pond hero with a swirling script logo and a lace-framed painting, then pale blue, wine, lilac and sage sections with arched and gilt-framed artworks.">
+  <meta name="claude:search" content="A one-page artist website for By Zali with paintings, an archive gallery, a new collection teaser, a journal link and a print shop. Dark night-pond hero with a swirling script logo and a lace-framed painting, then pale blue, wine, lilac and sage sections with arched and gilt-framed artworks and a portrait of Zali.">
   <meta name="description" content="Paintings, art prints and writing by Zali. Water, flowers and the quiet magic in ordinary places.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,7 +35,7 @@
   </h1>
 
   <figure class="lace-window">
-    <img src="assets/img/lotus-fairy.jpg" alt="A lotus fairy asleep in a pink lotus, with a goldfish, painted by Zali">
+    <img src="assets/img/lotus-fairy-gold.jpg" alt="A lotus fairy asleep in a pink lotus, with a goldfish, painted by Zali">
   </figure>
 
   <p class="hero-line">paintings · prints · a journal of small wonders</p>
@@ -44,10 +44,10 @@
 <section class="about scallop-top" id="about">
   <div class="about-art">
     <figure class="arch">
-      <img src="assets/img/boats.jpg" alt="Boats, a painting of a turquoise sea and beach by Zali">
+      <img src="assets/img/by-the-sea.jpg" alt="By the Sea, a painting of swimmers and beach umbrellas below a rocky point, by Zali">
     </figure>
     <figure class="gilt-oval">
-      <img src="assets/img/untitled.jpg" alt="Untitled, a painting of a stilt house over the water by Zali">
+      <img src="assets/img/zali.jpg" alt="Zali, smiling, in a lace top and tinted glasses">
     </figure>
   </div>
   <div class="about-words">
@@ -64,11 +64,11 @@
     <p class="small-caps">paintings from the coast · 2023 to 2025</p>
   </div>
   <div class="gallery" tabindex="0" aria-label="Archive paintings, scroll sideways">
-    <figure class="plate"><img src="assets/img/untitled.jpg" alt="Untitled, stilt house over turquoise water"><figcaption>Untitled <span>2023</span></figcaption></figure>
-    <figure class="plate"><img src="assets/img/italian-beach.jpg" alt="Italian Beach, umbrellas and swimmers below a rocky point"><figcaption>Italian Beach <span>2025</span></figcaption></figure>
-    <figure class="plate wide"><img src="assets/img/boats.jpg" alt="Boats, small boats on a turquoise sea"><figcaption>Boats <span>2023</span></figcaption></figure>
-    <figure class="plate wide"><img src="assets/img/bingin-beach.jpg" alt="Bingin Beach, reef and waves"><figcaption>Bingin Beach <span>2023</span></figcaption></figure>
-    <figure class="plate wide"><img src="assets/img/lembongan-houses.jpg" alt="Lembongan Houses, a bay seen through palms"><figcaption>Lembongan Houses <span>2023</span></figcaption></figure>
+    <figure class="plate"><img src="assets/img/surf-shack.jpg" alt="Surf Shack, a stilt house with a blue surfboard over turquoise water"><figcaption>Surf Shack <span>2023</span></figcaption></figure>
+    <figure class="plate wide"><img src="assets/img/bintangs-and-boats.jpg" alt="Bintangs and Boats, small boats on a turquoise sea"><figcaption>Bintangs &amp; Boats <span>2023</span></figcaption></figure>
+    <figure class="plate centre"><img src="assets/img/by-the-sea.jpg" alt="By the Sea, umbrellas and swimmers below a rocky point"><figcaption>By the Sea <span>2025</span></figcaption></figure>
+    <figure class="plate wide"><img src="assets/img/in-my-dreams.jpg" alt="In My Dreams, reef and waves"><figcaption>In My Dreams <span>2023</span></figcaption></figure>
+    <figure class="plate wide"><img src="assets/img/lush-lembongan.jpg" alt="Lush Lembongan, a bay seen through palms"><figcaption>Lush Lembongan <span>2023</span></figcaption></figure>
   </div>
   <a class="btn btn-light" href="#etsy">visit the shop</a>
 </section>
@@ -76,7 +76,7 @@
 <section class="collection" id="collection">
   <div class="collection-art">
     <figure class="arch arch-tall">
-      <img src="assets/img/lotus-fairy.jpg" alt="Lotus fairy and goldfish, from the new collection">
+      <img src="assets/img/goldfish.jpg" alt="Two goldfish among lily pads, from the new collection">
     </figure>
   </div>
   <div class="collection-words">
@@ -85,6 +85,7 @@
     <p class="lede">A new collection of lotus, goldfish and still water is on its way.</p>
     <p>Be the first to see it, and to hear when the prints are ready.</p>
     <a class="btn" href="#substack">get first look</a>
+    <img class="float-fairy" src="assets/img/lotus-fairy-cutout.png" alt="" aria-hidden="true">
   </div>
 </section>
 
@@ -96,7 +97,7 @@
     <a class="btn" href="#substack">read the journal</a>
   </div>
   <figure class="doily">
-    <img src="assets/img/marbling.jpg" alt="Pink marbled paper made by Zali">
+    <img src="assets/img/lotus-fairy-gold.jpg" alt="A lotus fairy asleep in a pink lotus beside gold lily pads, painted by Zali">
   </figure>
 </section>
 
@@ -119,5 +120,12 @@
   <p class="signoff">with love, zali · © 2026</p>
 </footer>
 
+<script>
+  // start the archive gallery with "By the Sea" in the middle
+  window.addEventListener("load", function () {
+    var g = document.querySelector(".gallery"), c = g && g.querySelector(".centre");
+    if (c) g.scrollLeft = c.offsetLeft - (g.clientWidth - c.offsetWidth) / 2;
+  });
+</script>
 </body>
 </html>
